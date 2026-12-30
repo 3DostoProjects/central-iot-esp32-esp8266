@@ -1,0 +1,217 @@
+/* Central IoT para ESP32 e ESP8266 | Dostoiewsky Carvalho | DostoLab Tecnologia LTDA | https://dostolab.com.br */
+
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --panel: #0d0d0d;
+  --panel-soft: #141414;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.62);
+  --accent: #c9f31d;
+  --accent-soft: rgba(201, 243, 29, 0.14);
+  --danger: #ff6b6b;
+  --success: #74f58d;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top right, rgba(201, 243, 29, 0.12), transparent 28%),
+    radial-gradient(circle at left center, rgba(201, 243, 29, 0.08), transparent 22%),
+    var(--bg);
+  color: var(--text);
+}
+button, input, textarea, select { font: inherit; }
+input, textarea, select {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--panel-soft);
+  color: var(--text);
+  padding: 12px 14px;
+}
+textarea { resize: vertical; }
+pre {
+  margin: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--panel-soft);
+  border: 1px solid var(--stroke);
+  overflow: auto;
+  color: #d7e2ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+}
+h1, h2, h3, p { margin: 0; }
+h1 {
+  font-size: clamp(2.2rem, 4vw, 4.2rem);
+  line-height: 0.96;
+  max-width: 10ch;
+}
+.subtitle {
+  max-width: 62ch;
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+  justify-content: flex-end;
+  padding: 16px 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.live-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 20px rgba(201, 243, 29, 0.65);
+}
+.layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--stroke);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.panel-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.panel-title-row-wrap { flex-wrap: wrap; }
+.toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.panel-note { color: var(--muted); font-size: 0.92rem; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.overview-card, .metric-chip, .topic-card, .history-item, .state-card { background: var(--panel-soft); border: 1px solid var(--stroke); border-radius: 18px; }
+.overview-card { padding: 18px; }
+.overview-label { display: block; color: var(--muted); font-size: 0.86rem; margin-bottom: 10px; }
+.overview-value { font-size: 1.8rem; }
+
+.device-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.device-card {
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.2));
+  color: var(--text);
+  border-radius: 22px;
+  padding: 18px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.device-card.is-active, .device-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 243, 29, 0.45);
+  background: linear-gradient(180deg, rgba(201,243,29,0.10), rgba(0,0,0,0.28));
+}
+.device-card-header, .device-card-footer, .detail-heading, .detail-status, .chart-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.device-card-title { font-size: 1.05rem; }
+.device-card-pill, .detail-badge, .pill {
+  padding: 7px 10px; border-radius: 999px; font-size: 0.78rem; border: 1px solid transparent;
+}
+.is-online { background: rgba(116,245,141,0.12); color: var(--success); border-color: rgba(116,245,141,0.2); }
+.is-offline { background: rgba(255,107,107,0.12); color: var(--danger); border-color: rgba(255,107,107,0.22); }
+.device-card-type, .device-last-contact, .history-time, .topic-card span, .chart-caption, .empty-note, .input-help, .muted {
+  color: var(--muted);
+}
+.device-card-type { margin: 10px 0 14px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; }
+.device-card-metrics, .metric-grid, .history-list, .topic-list, .states-grid { display: grid; gap: 10px; }
+.device-card-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 16px; }
+.metric-chip, .state-card { padding: 12px; }
+.metric-chip small, .history-payload, .state-card small { display: block; color: var(--muted); font-size: 0.8rem; }
+.metric-chip strong, .state-card strong { display: block; margin-top: 6px; font-size: 1rem; }
+
+.device-detail { display: grid; gap: 18px; }
+.detail-heading h3 { font-size: 1.8rem; }
+.detail-copy { color: var(--muted); line-height: 1.6; margin-top: 8px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr); gap: 18px; align-items: start; }
+.detail-column { display: grid; gap: 18px; align-content: start; }
+.surface { background: var(--panel); border: 1px solid var(--stroke); border-radius: 22px; padding: 18px; }
+.metric-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.states-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.ghost-button, .command-button, .danger-button {
+  appearance: none; border-radius: 14px; border: 1px solid var(--stroke); background: transparent; color: var(--text); padding: 10px 14px; cursor: pointer;
+}
+.command-button { background: var(--accent); color: #090909; border-color: rgba(201,243,29,0.4); font-weight: 700; }
+.danger-button { border-color: rgba(255,107,107,0.28); color: #ffd0d0; }
+.command-button:hover, .ghost-button:hover, .danger-button:hover { filter: brightness(1.05); }
+.command-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.chart-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.chart-frame {
+  margin-top: 8px;
+  background: linear-gradient(180deg, rgba(201,243,29,0.08), rgba(255,255,255,0));
+  border: 1px solid rgba(201,243,29,0.12);
+  border-radius: 18px;
+  padding: 12px;
+}
+.chart-svg { width: 100%; height: 280px; overflow: visible; }
+.chart-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart-area { fill: rgba(201,243,29,0.12); stroke: none; }
+.chart-axis, .chart-gridline { fill: none; stroke-width: 1; }
+.chart-axis { stroke: rgba(255,255,255,0.22); }
+.chart-gridline { stroke: rgba(255,255,255,0.08); }
+.chart-point { fill: var(--accent); }
+.chart-label { fill: rgba(255,255,255,0.7); font-size: 12px; }
+.chart-title { color: var(--accent); font-weight: 700; }
+.history-list, .topic-list { margin-top: 12px; }
+.history-item, .topic-card { padding: 14px; }
+.history-item strong, .topic-card strong { display: block; margin-bottom: 6px; }
+.history-payload { word-break: break-word; }
+.empty-state {
+  min-height: 240px; display: grid; place-items: center; color: var(--muted); border: 1px dashed var(--stroke); border-radius: 20px; background: rgba(255,255,255,0.01);
+}
+.is-hidden { display: none !important; }
+.device-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.device-form label { display: grid; gap: 8px; }
+.device-form label span { color: var(--muted); font-size: 0.9rem; }
+.full-width { grid-column: 1 / -1; }
+.form-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 980px) {
+  .hero { flex-direction: column; }
+  .hero-status { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .shell { padding: 22px 14px 40px; }
+  .panel { padding: 18px; border-radius: 22px; }
+  .panel-title-row, .detail-heading, .detail-status, .chart-meta, .device-card-footer { flex-direction: column; align-items: flex-start; }
+  .device-form, .device-card-metrics, .metric-grid, .states-grid, .command-grid { grid-template-columns: 1fr; }
+  .chart-svg { height: 240px; }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1d4ed8"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#60a5fa"/>
+      <stop offset="100%" style="stop-color:#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background (azul/roxo — IoT dashboard) -->
+  <rect width="32" height="32" rx="7" ry="7" fill="url(#bg)"/>
+
+  <!-- Gráfico de barras (dashboard IoT) -->
+  <!-- Eixo horizontal -->
+  <line x1="6" y1="24" x2="26" y2="24" stroke="white" stroke-width="1" opacity="0.5"/>
+
+  <!-- Barras -->
+  <rect x="7"  y="18" width="3.5" height="6" rx="1" fill="white" opacity="0.6"/>
+  <rect x="12" y="12" width="3.5" height="12" rx="1" fill="url(#bar1)"/>
+  <rect x="17" y="15" width="3.5" height="9" rx="1" fill="white" opacity="0.75"/>
+  <rect x="22" y="9"  width="3.5" height="15" rx="1" fill="url(#bar1)"/>
+
+  <!-- Ponto de sinal WiFi/MQTT no topo -->
+  <circle cx="16" cy="5.5" r="1.5" fill="white" opacity="0.95"/>
+  <path d="M12.5 8.5 a5 5 0 0 1 7 0" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+</svg>
